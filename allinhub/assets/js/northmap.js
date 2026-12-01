@@ -3,7 +3,7 @@
 // 3. as rotas se invertem e convergem para Manaus.
 const MANAUS = [-3.1, -60.02];
 const CITIES = [['São Paulo', -23.55, -46.63], ['Rio de Janeiro', -22.9, -43.2], ['Brasília', -15.8, -47.9], ['Belo Horizonte', -19.92, -43.94], ['Recife', -8.05, -34.9], ['Porto Alegre', -30.03, -51.23]];
-const BOX = { lon0: -75.5, lon1: -33.5, lat0: 6.5, lat1: -34.5 };
+const BOX = { lon0: -74.5, lon1: -33.8, lat0: 5.9, lat1: -34 };
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 const seg = (p, a, b) => clamp01((p - a) / (b - a));
 const ease = (x) => 1 - Math.pow(1 - x, 3);
@@ -27,7 +27,7 @@ export function initNorthMap(canvas, src = 'assets/img/brand/earth-mask.png') {
     if (!W || !H) return;
     canvas.width = W * PR; canvas.height = H * PR;
     const kx = Math.cos(14 * Math.PI / 180), bw = (BOX.lon1 - BOX.lon0) * kx, bh = BOX.lat0 - BOX.lat1;
-    const s = Math.min(W / bw, H / bh) * .94, ox = (W - bw * s) / 2, oy = (H - bh * s) / 2;
+    const s = Math.min(W / bw, H / bh) * .97, ox = (W - bw * s) / 2, oy = (H - bh * s) / 2;
     proj = (lat, lon) => [ox + (lon - BOX.lon0) * kx * s, oy + (BOX.lat0 - lat) * s];
     if (!ready) return;
     // grade de pontos com espaçamento fixo em pixels
@@ -83,8 +83,8 @@ export function initNorthMap(canvas, src = 'assets/img/brand/earth-mask.png') {
       ctx.fillStyle = '#c9ffc6'; ctx.beginPath(); ctx.arc(head[0], head[1], 2.6, 0, 7); ctx.fill();
     });
     // cidades
-    ctx.font = `600 ${Math.max(10, Math.min(13, W / 60))}px Duplet, system-ui, sans-serif`;
-    CITIES.forEach(([n, la, lo]) => { const [x, y] = proj(la, lo); ctx.fillStyle = 'rgba(236,237,238,.7)'; ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill(); if (W > 420) { ctx.fillStyle = 'rgba(236,237,238,.55)'; ctx.fillText(n.toUpperCase(), x + 8, y + 4); } });
+    ctx.font = `600 ${Math.max(10, Math.min(15, W / 52))}px Duplet, system-ui, sans-serif`;
+    CITIES.forEach(([n, la, lo]) => { const [x, y] = proj(la, lo), dy = n === 'Rio de Janeiro' ? 16 : n === 'São Paulo' ? -6 : 4; ctx.fillStyle = 'rgba(236,237,238,.75)'; ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill(); if (W > 420) { const label = n.toUpperCase(), tw = ctx.measureText(label).width, left = n === 'São Paulo' || x + 8 + tw > W - 4; ctx.fillStyle = 'rgba(236,237,238,.6)'; ctx.fillText(label, left ? x - 8 - tw : x + 8, left && n !== 'São Paulo' ? y - 10 : y + dy); } });
     // Manaus pulsando
     const pulse = (now * .0009) % 1, glow = .35 + .65 * Math.max(lit, back);
     const g = ctx.createRadialGradient(m[0], m[1], 0, m[0], m[1], 40 + 120 * back);
@@ -92,7 +92,7 @@ export function initNorthMap(canvas, src = 'assets/img/brand/earth-mask.png') {
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(m[0], m[1], 40 + 120 * back, 0, 7); ctx.fill();
     ctx.strokeStyle = `rgba(140,240,138,${(1 - pulse) * glow})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(m[0], m[1], 6 + pulse * 30, 0, 7); ctx.stroke();
     ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(m[0], m[1], 4.5, 0, 7); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.max(12, Math.min(16, W / 45))}px Duplet, system-ui, sans-serif`; ctx.fillText('MANAUS', m[0] + 12, m[1] - 10);
+    ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.max(12, Math.min(19, W / 38))}px Duplet, system-ui, sans-serif`; ctx.fillText('MANAUS', m[0] + 12, m[1] - 10);
   }
   (function loop(t) { requestAnimationFrame(loop); if (visible) draw(t); })(0);
   return { setProgress(v) { P = v; } };
