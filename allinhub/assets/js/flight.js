@@ -18,7 +18,7 @@ const MANAUS = { lat: -3.1, lon: -60.0 };
 export const T = { globe: 3.7, cut: 3.55, site: 3.7, end: 8.2 };
 
 const latLon = (lat, lon, r = 1) => { const p = lat * DEG, l = lon * DEG; return new THREE.Vector3(r * Math.cos(p) * Math.sin(l), r * Math.sin(p), r * Math.cos(p) * Math.cos(l)); };
-const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; setTimeout(() => rej(new Error('timeout ' + src)), 8000); i.src = src; });
 function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 
 // ---------------- o globo ----------------

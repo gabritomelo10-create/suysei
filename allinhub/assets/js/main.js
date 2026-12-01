@@ -40,7 +40,9 @@ const lg = $('#loader-grid');
 const counter = { v: 0 }, num = $('#loader-num');
 gsap.to(lg.querySelectorAll('line'), { strokeDashoffset: 0, duration: 1.4, stagger: .012, ease: 'power2.out' });
 gsap.to(lg.querySelector('path'), { opacity: 1, duration: .8, delay: 1.1 });
-const loads = [document.fonts.ready, new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r)))];
+// nada segura a abertura para sempre: cada espera tem prazo
+const wait = (ms, v) => new Promise((r) => setTimeout(() => r(v), ms));
+const loads = [document.fonts.ready, new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r)))].map((p) => Promise.race([p, wait(4000)]));
 gsap.to(counter, { v: 90, duration: 1.8, ease: 'power1.out', onUpdate: () => { num.textContent = Math.round(counter.v); } });
 
 /* ---------------- hero: o voo do globo até a placa, conduzido pela rolagem ---------------- */
@@ -70,13 +72,24 @@ function buildFilm(fl) {
     .to({}, { duration: .8 }); // a assinatura fica parada um pouco antes de a página seguir
   return tl;
 }
+let heroST = null;
 async function playHero() {
-  const fl = await flight;
+  // se o 3D demorar (aparelho lento, rede), a página abre na assinatura e o voo entra quando ficar pronto
+  const fl = await Promise.race([flight, wait(6000, null)]);
+  if (!fl) {
+    film = buildFilm(null); film.progress(1);
+    if (!reduced) flight.then((late) => { if (late) startFlight(late); });
+    return;
+  }
+  startFlight(fl);
+}
+function startFlight(fl) {
+  heroST?.kill();
   film = buildFilm(fl); window.__film = film;
-  if (reduced || !fl) { film.progress(1); return; }
+  if (reduced) { film.progress(1); return; }
   // a rolagem é a linha do tempo do voo
   const prog = { v: 0 };
-  ScrollTrigger.create({
+  heroST = ScrollTrigger.create({
     trigger: '#hero', start: 'top top', end: 'bottom bottom',
     onUpdate: (st) => {
       gsap.to(prog, { v: st.progress, duration: .7, ease: 'power2.out', overwrite: true, onUpdate: () => film.progress(prog.v) });
@@ -85,12 +98,12 @@ async function playHero() {
       gsap.to('.hero__ui', { autoAlpha: st.progress > .82 ? 0 : 1, duration: .4, overwrite: true });
     },
   });
-  film.progress(0);
-  gsap.to('.hero__hint--start', { opacity: 1, duration: .8, delay: .6 });
+  film.progress(heroST.progress);
+  if (heroST.progress < .02) gsap.to('.hero__hint--start', { opacity: 1, duration: .8, delay: .6 });
 }
 $('#hero-skip').addEventListener('click', () => { const h = $('#hero'), y = h.offsetTop + h.offsetHeight - innerHeight; lenis ? lenis.scrollTo(y, { duration: 2.4 }) : scrollTo({ top: y, behavior: 'smooth' }); });
 
-Promise.all([...loads, flight, new Promise((r) => setTimeout(r, 1900))]).then(() => {
+Promise.all([...loads, Promise.race([flight, wait(6000)]), wait(1900)]).then(() => {
   gsap.to(counter, { v: 100, duration: .4, onUpdate: () => { num.textContent = Math.round(counter.v); } });
   setTimeout(() => {
     $('#loader').classList.add('is-done'); document.body.classList.remove('is-loading');
