@@ -43,37 +43,52 @@ gsap.to(lg.querySelector('path'), { opacity: 1, duration: .8, delay: 1.1 });
 const loads = [document.fonts.ready, new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r)))];
 gsap.to(counter, { v: 90, duration: 1.8, ease: 'power1.out', onUpdate: () => { num.textContent = Math.round(counter.v); } });
 
-/* ---------------- hero: o voo do globo até a placa ---------------- */
+/* ---------------- hero: o voo do globo até a placa, conduzido pela rolagem ---------------- */
 const flight = initFlight($('#hero-gl')).catch((e) => { console.warn('voo 3D indisponível', e); return null; });
 initPattern($('#hero-pattern'));
 const caption = $('#hero-caption span');
-const say = (txt) => () => { caption.textContent = txt; gsap.fromTo(caption, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5 }); };
+// legenda do lugar sobrevoado, pelo tempo do voo
+const PLACES = [[0, 'Brasil'], [1.5, 'Região Norte'], [2.6, 'Manaus · AM'], [FT.cut + .3, 'All In Hub']];
+let place = '';
+const setPlace = (t) => {
+  const txt = t > FT.end - .9 ? '' : PLACES.reduce((a, [at, n]) => (t >= at ? n : a), '');
+  if (txt === place) return; place = txt; caption.textContent = txt;
+  $('#hero-caption').classList.toggle('is-off', !txt);
+  if (txt) gsap.fromTo(caption, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5 });
+};
 let film = null;
 function buildFilm(fl) {
-  const tl = gsap.timeline({ paused: true, onComplete: () => { fl?.setRunning(false); $('#hero-skip').hidden = true; $('#hero-replay').hidden = false; } });
-  if (fl) tl.fromTo(fl.state, { t: 0 }, { t: FT.end, duration: FT.end, ease: 'none' }, 0);
-  tl.set('#hero-gl', { opacity: 1 }, 0).set('#hero-brand', { opacity: 0 }, 0).set('.hero__hint', { opacity: 0 }, 0).set('#hero-caption', { opacity: 1 }, 0)
-    .add(say('Brasil'), .2).add(say('Região Norte'), 1.6).add(say('Manaus · AM'), 2.7)
-    .to('.hero__flash', { opacity: 1, duration: .3, ease: 'power2.in' }, FT.cut - .3).to('.hero__flash', { opacity: 0, duration: .8, ease: 'power2.out' }, FT.cut)
-    .add(say('All In Hub'), FT.cut + .5)
-    .to('#hero-caption', { opacity: 0, duration: .4 }, FT.end - .9)
-    .fromTo('#hero-brand', { opacity: 0 }, { opacity: 1, duration: .9, ease: 'power2.inOut' }, FT.end - .7)
+  const tl = gsap.timeline({ paused: true });
+  if (fl) tl.fromTo(fl.state, { t: 0 }, { t: FT.end, duration: FT.end, ease: 'none', onUpdate: () => setPlace(fl.state.t) }, 0);
+  tl.set('#hero-gl', { opacity: 1 }, 0).set('#hero-brand', { opacity: 0 }, 0)
+    .fromTo('.hero__flash', { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.in', immediateRender: false }, FT.cut - .3).to('.hero__flash', { opacity: 0, duration: .8, ease: 'power2.out' }, FT.cut)
+    .fromTo('#hero-brand', { opacity: 0 }, { opacity: 1, duration: .9, ease: 'power2.inOut', immediateRender: false }, FT.end - .7)
     .to('#hero-gl', { opacity: 0, duration: .9 }, FT.end - .4)
-    .fromTo('.hero__logo', { scale: 2.1, filter: 'blur(10px)' }, { scale: 1, filter: 'blur(0px)', duration: 1.6, ease: 'expo.out' }, FT.end - .7)
-    .fromTo('.hero__be1', { letterSpacing: '1.4em', opacity: 0 }, { letterSpacing: '.62em', opacity: 1, duration: 1.6, ease: 'expo.out' }, FT.end + .3)
-    .fromTo('.hero__be2', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, FT.end + .8)
-    .to('.hero__hint', { opacity: 1, duration: .8 }, FT.end + 1.2);
+    .fromTo('.hero__logo', { scale: 2.1, filter: 'blur(10px)' }, { scale: 1, filter: 'blur(0px)', duration: 1.6, ease: 'power3.out' }, FT.end - .7)
+    .fromTo('.hero__be1', { letterSpacing: '1.4em', opacity: 0 }, { letterSpacing: '.62em', opacity: 1, duration: 1.4, ease: 'power3.out' }, FT.end + .3)
+    .fromTo('.hero__be2', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, FT.end + .8)
+    .to({}, { duration: .8 }); // a assinatura fica parada um pouco antes de a página seguir
   return tl;
 }
 async function playHero() {
   const fl = await flight;
   film = buildFilm(fl); window.__film = film;
-  if (reduced || !fl) film.progress(1); else film.play(0);
+  if (reduced || !fl) { film.progress(1); return; }
+  // a rolagem é a linha do tempo do voo
+  const prog = { v: 0 };
+  ScrollTrigger.create({
+    trigger: '#hero', start: 'top top', end: 'bottom bottom',
+    onUpdate: (st) => {
+      gsap.to(prog, { v: st.progress, duration: .7, ease: 'power2.out', overwrite: true, onUpdate: () => film.progress(prog.v) });
+      gsap.to('.hero__hint--start', { opacity: st.progress < .02 ? 1 : 0, duration: .4, overwrite: true });
+      gsap.to('.hero__hint--end', { opacity: st.progress > .96 ? 1 : 0, duration: .4, overwrite: true });
+      gsap.to('.hero__ui', { autoAlpha: st.progress > .82 ? 0 : 1, duration: .4, overwrite: true });
+    },
+  });
+  film.progress(0);
+  gsap.to('.hero__hint--start', { opacity: 1, duration: .8, delay: .6 });
 }
-$('#hero-skip').addEventListener('click', () => film?.progress(1));
-$('#hero-replay').addEventListener('click', async () => { const fl = await flight; fl?.setRunning(true); $('#hero-skip').hidden = false; $('#hero-replay').hidden = true; film?.restart(); });
-// rolar durante o voo pula para a assinatura
-ScrollTrigger.create({ trigger: '#hero', start: 'top -15%', onEnter: () => { if (film && film.progress() < 1) film.progress(1); } });
+$('#hero-skip').addEventListener('click', () => { const h = $('#hero'), y = h.offsetTop + h.offsetHeight - innerHeight; lenis ? lenis.scrollTo(y, { duration: 2.4 }) : scrollTo({ top: y, behavior: 'smooth' }); });
 
 Promise.all([...loads, flight, new Promise((r) => setTimeout(r, 1900))]).then(() => {
   gsap.to(counter, { v: 100, duration: .4, onUpdate: () => { num.textContent = Math.round(counter.v); } });
@@ -107,7 +122,7 @@ if (finePointer) {
 /* ---------------- nav e progresso ---------------- */
 gsap.to('.progress span', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
 let lastY = 0;
-ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => { const y = s.scroll(), nav = $('#nav'); nav.classList.toggle('is-hidden', y > lastY && y > 500); nav.classList.toggle('is-solid', y > innerHeight * .8); lastY = y; } });
+ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => { const y = s.scroll(), nav = $('#nav'); nav.classList.toggle('is-hidden', y > lastY && y > 500); nav.classList.toggle('is-solid', y > $('#hero').offsetHeight - innerHeight * 1.2); lastY = y; } });
 $$('.nav__links a').forEach((a) => {
   const sec = $(a.getAttribute('href')); if (!sec) return;
   ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => a.classList.toggle('is-active', s.isActive) });

@@ -83,8 +83,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (max-width: 1080px) { .nav__links { display: none; } }
 
 /* ---------- hero: voo de drone até a placa ---------- */
-.hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; }
-.hero__stage { position: relative; height: 100%; overflow: hidden; background: #05080a; }
+.hero { position: relative; height: 560vh; }
+.hero__stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; background: #05080a; }
 .hero__gl, .hero__brand, .hero__flash { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero__gl { display: block; }
 .hero__flash { pointer-events: none; opacity: 0; background: radial-gradient(60% 60% at 50% 50%, rgba(220, 255, 215, .95), rgba(103, 196, 101, .55) 45%, rgba(5, 8, 10, 1) 100%); }
@@ -498,7 +498,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hero__logo { width: 86vw; }
   .hero__caption { bottom: 120px; }
   .hero__ui { bottom: 64px; right: auto; left: var(--gutter); }
-  .hero__hint { bottom: 120px; }
+  .hero__hint { bottom: 168px; }
   .pillars__head { grid-template-columns: 1fr; }
   .pillars__bar { margin: 10px 0 0; }
   .poster { width: 82vw; height: min(62vh, 560px); }
