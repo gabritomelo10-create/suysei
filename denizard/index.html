@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrículas 2027 — Denizard Rivail</title>
+  <meta name="description" content="Matrículas 2027 abertas no Instituto Denizard Rivail. Educação humanizada de alta performance, da Educação Infantil ao Ensino Médio, em Manaus. Pense grande. Seja Denizard!">
+  <meta name="theme-color" content="#16244a">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../assets/vendor/three.module.min.js",
+        "three/addons/": "../assets/vendor/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading">
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <img class="loader__logo" src="assets/img/logo-idr.webp" alt="">
+    <div class="loader__bar"><span id="loader-bar"></span></div>
+    <p class="loader__txt">Pense grande.</p>
+  </div>
+
+  <header class="nav" id="nav">
+    <a href="#topo" class="nav__brand" aria-label="Denizard Rivail, voltar ao início"><img src="assets/img/logo-idr.webp" alt="Instituto Denizard Rivail" width="515" height="369"></a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#conceito">O conceito</a>
+      <a href="#futuro">Futuro</a>
+      <a href="#segmentos">Segmentos</a>
+      <a href="#integral">Integral 2027</a>
+      <a href="#conquistas">Conquistas</a>
+    </nav>
+    <a href="#matriculas" class="btn btn--gold nav__cta">Matrículas 2027</a>
+  </header>
+
+  <main id="topo">
+    <!-- ============ HERO: a folha vira avião ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__stage">
+        <div class="hero__final" id="hero-final">
+          <div class="hero__bg" aria-hidden="true"><img src="assets/img/fundo-capa.webp" alt=""></div>
+          <div class="hero__kids"><img src="assets/img/alunos.webp" alt="Dois alunos do Denizard Rivail, de uniforme, erguem um tsuru e um avião de papel dourados" width="1700" height="1299"></div>
+          <div class="hero__copy">
+            <p class="kicker">Matrículas 2027 abertas</p>
+            <h1 class="hero__title"><span>Formar pessoas.</span> <b>Transformar futuros.</b></h1>
+            <p class="hero__sub">Educação humanizada de alta performance, da Educação Infantil ao Ensino Médio.</p>
+            <div class="hero__ctas">
+              <a class="btn btn--gold" href="#matriculas">Quero matricular</a>
+              <a class="btn btn--ghost" href="#conceito">Conhecer o Denizard</a>
+            </div>
+          </div>
+        </div>
+        <canvas class="hero__gl" id="plane-gl" aria-hidden="true"></canvas>
+        <div class="hero__intro" aria-hidden="true">
+          <p class="hero__line" data-at="0">Uma simples folha de papel.</p>
+          <p class="hero__line" data-at="1">Nas mãos de quem a dobra com intenção,</p>
+          <p class="hero__line hero__line--big" data-at="2">vira voo.</p>
+        </div>
+        <div class="hero__hint" id="hero-hint"><span class="hero__mouse"></span>Role para dobrar</div>
+      </div>
+    </section>
+
+    <!-- ============ CONCEITO: o origami ============ -->
+    <section class="concept" id="conceito">
+      <div class="concept__pin">
+        <div class="concept__art">
+          <svg class="fold" id="fold-svg" viewBox="-20 -20 440 440" aria-hidden="true"></svg>
+          <p class="concept__note">Nenhuma folha se transforma sozinha.</p>
+        </div>
+        <div class="concept__copy">
+          <p class="kicker">O conceito da campanha</p>
+          <h2 class="title">O origami como símbolo da nossa missão.</h2>
+          <p class="lead">Assim como uma folha de papel pode se transformar em infinitas formas, cada criança e cada jovem tem um potencial único esperando para ser revelado. Cada desafio superado é uma nova dobra.</p>
+          <ol class="folds" id="folds">
+            <li><b>Aprender com autonomia</b></li>
+            <li><b>Pensar criticamente</b></li>
+            <li><b>Comunicar ideias</b></li>
+            <li><b>Liderar com responsabilidade</b></li>
+            <li><b>Conviver com empatia</b></li>
+            <li><b>Fazer escolhas conscientes</b></li>
+          </ol>
+          <p class="concept__end" id="concept-end">A verdadeira excelência nasce quando conhecimento, valores e equilíbrio emocional caminham juntos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOJE / AMANHÃ ============ -->
+    <section class="future" id="futuro">
+      <div class="future__head">
+        <p class="kicker">Formar pessoas. Transformar futuros.</p>
+        <h2 class="title">Hoje, um avião de papel. <em>Amanhã, o mundo.</em></h2>
+        <p class="lead">O Denizard prepara cada aluno para escolher o próprio caminho. Arraste para ver quem eles podem ser.</p>
+      </div>
+      <div class="future__box" id="future" style="--x: 50%">
+        <div class="future__side future__side--today">
+          <img src="assets/img/alunos.webp" alt="Alunos do Denizard Rivail com origamis dourados" loading="lazy">
+          <span class="future__tag">Hoje</span>
+        </div>
+        <div class="future__side future__side--tomorrow">
+          <img src="assets/img/fundo-capa.webp" alt="Ex-alunos no futuro: uma médica e um piloto" loading="lazy">
+          <span class="future__tag future__tag--gold">Amanhã</span>
+        </div>
+        <button class="future__handle" id="future-handle" aria-label="Arrastar para comparar hoje e amanhã" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></button>
+      </div>
+    </section>
+
+    <!-- ============ SEGMENTOS ============ -->
+    <section class="segs" id="segmentos">
+      <div class="segs__head">
+        <p class="kicker">Da Educação Infantil ao Ensino Médio</p>
+        <h2 class="title">Uma jornada completa, dobra por dobra.</h2>
+      </div>
+      <div class="segs__tabs" role="tablist" aria-label="Segmentos">
+        <button role="tab" class="seg is-active" aria-selected="true" data-seg="0"><small>01</small>Educação Infantil</button>
+        <button role="tab" class="seg" aria-selected="false" data-seg="1"><small>02</small>Fundamental · Anos Iniciais</button>
+        <button role="tab" class="seg" aria-selected="false" data-seg="2"><small>03</small>Fundamental · Anos Finais</button>
+        <button role="tab" class="seg" aria-selected="false" data-seg="3"><small>04</small>Ensino Médio</button>
+      </div>
+      <div class="segs__panel" id="seg-panel" role="tabpanel" aria-live="polite"></div>
+    </section>
+
+    <!-- ============ INTEGRAL 2027 ============ -->
+    <section class="integral" id="integral">
+      <div class="integral__head">
+        <p class="kicker kicker--gold">Novidades 2027</p>
+        <h2 class="title">Integral IDR: o plano que cabe na rotina da sua família.</h2>
+        <p class="lead">Cada família tem necessidades diferentes. Em 2027, o Integral IDR ganha modalidades de atendimento, todas das 7h às 17h30 e com almoço incluído. Escolha um plano para ver os dias.</p>
+      </div>
+      <div class="plans" role="tablist" aria-label="Modalidades do Integral">
+        <button role="tab" class="plan is-active" aria-selected="true" data-plan="0"><b>IDR Premium</b><span>2ª a 6ª feira</span></button>
+        <button role="tab" class="plan" aria-selected="false" data-plan="1"><b>IDR Flex 3</b><span>2ª, 4ª e 6ª feira</span></button>
+        <button role="tab" class="plan" aria-selected="false" data-plan="2"><b>IDR Flex 2</b><span>3ª e 5ª feira</span></button>
+      </div>
+      <div class="week" id="week" aria-label="Dias atendidos pelo plano selecionado">
+        <div class="day" data-d="0"><span>Seg</span><i></i></div>
+        <div class="day" data-d="1"><span>Ter</span><i></i></div>
+        <div class="day" data-d="2"><span>Qua</span><i></i></div>
+        <div class="day" data-d="3"><span>Qui</span><i></i></div>
+        <div class="day" data-d="4"><span>Sex</span><i></i></div>
+        <div class="week__meta"><b>7h às 17h30</b><span>Almoço incluído</span></div>
+      </div>
+      <div class="integral__grid">
+        <div class="integral__acts">
+          <h3 class="sub">Esporte e cultura na rotina</h3>
+          <ul class="acts">
+            <li data-tilt><span class="act__ico" aria-hidden="true">≈</span>Natação</li>
+            <li data-tilt><span class="act__ico" aria-hidden="true">✦</span>Balé</li>
+            <li data-tilt><span class="act__ico" aria-hidden="true">♪</span>Street dance</li>
+            <li data-tilt><span class="act__ico" aria-hidden="true">◎</span>Judô</li>
+          </ul>
+          <p class="muted">Coordenação motora, disciplina, trabalho em equipe, saúde física e equilíbrio emocional.</p>
+        </div>
+        <div class="integral__projects">
+          <h3 class="sub">Projetos que fazem parte do DNA do Denizard</h3>
+          <article class="proj"><b>IDR Em Cena</b><p>Comunicação, criatividade, expressão oral e autoconfiança para se posicionar e compartilhar ideias.</p></article>
+          <article class="proj"><b>IDR Vida na Prática</b><p>Autonomia também se ensina: organizar os materiais, cuidar dos pertences, colaborar.</p></article>
+          <article class="proj"><b>IDR Maker</b><p>Construção de projetos, desafios, robótica e atividades manuais que despertam o pensamento investigativo.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONQUISTAS ============ -->
+    <section class="wins" id="conquistas">
+      <div class="wins__head">
+        <p class="kicker kicker--gold">Galeria dos notáveis</p>
+        <h2 class="title">Alta performance se mede em conquistas.</h2>
+        <p class="lead">Medalhas em olimpíadas do conhecimento, títulos no esporte e aprovações no Ensino Superior por mérito olímpico. Frutos de uma educação de excelência.</p>
+      </div>
+      <div class="wins__grid">
+        <article class="win win--gold" data-tilt><span class="win__k">Ouro</span><b>OBA</b><p>Olimpíada Brasileira de Astronomia e Astronáutica</p></article>
+        <article class="win win--gold" data-tilt><span class="win__k">Ouro</span><b>Canguru de Matemática</b><p>Olimpíada Brasileira de Matemática Canguru</p></article>
+        <article class="win win--gold" data-tilt><span class="win__k">Ouro</span><b>Olimpíada Brasileira do Saber</b><p>Medalhas de ouro conquistadas por alunos de diferentes séries</p></article>
+        <article class="win" data-tilt><span class="win__k">Bronze</span><b>Olimpíada de Literatura</b><p>Leitura, escrita e repertório cultural premiados</p></article>
+        <article class="win win--red" data-tilt><span class="win__k">1º lugar</span><b>Jiu-Jitsu</b><p>Campeonato FADE e JEPAM 2026</p></article>
+        <article class="win win--navy" data-tilt><span class="win__k">Mérito olímpico</span><b>Aprovações no Ensino Superior</b><p>Geologia, Matemática, Engenharia e Estatística</p></article>
+      </div>
+    </section>
+
+    <!-- ============ IDR NEWS ============ -->
+    <section class="news" id="jornal">
+      <div class="news__head">
+        <p class="kicker">A campanha no papel</p>
+        <h2 class="title">IDR News.</h2>
+        <p class="lead">O jornal da escola leva a campanha para casa: o origami, os segmentos e as novidades de 2027. Toque nas páginas para ampliar.</p>
+      </div>
+      <div class="news__pages" id="news-pages">
+        <figure class="page" data-lightbox tabindex="0"><img src="assets/img/jornal-01.webp" alt="Capa do IDR News: Formar pessoas. Transformar futuros." loading="lazy" width="1300" height="1838"><figcaption>Capa</figcaption></figure>
+        <figure class="page" data-lightbox tabindex="0"><img src="assets/img/jornal-02.webp" alt="Página Educação humanizada de alta performance, com alunas dobrando um origami" loading="lazy" width="1300" height="1838"><figcaption>O origami</figcaption></figure>
+        <figure class="page" data-lightbox tabindex="0"><img src="assets/img/jornal-09.webp" alt="Página Integral IDR com natação, balé e projetos" loading="lazy" width="1300" height="1838"><figcaption>Integral IDR</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ============ MATRÍCULAS ============ -->
+    <section class="cta" id="matriculas">
+      <div class="cta__inner">
+        <img class="cta__logo" src="assets/img/logo-idr.webp" alt="Instituto Denizard Rivail — A educação é a base da vida" loading="lazy" width="515" height="369">
+        <p class="kicker kicker--gold">Matrículas 2027 abertas</p>
+        <h2 class="cta__title">Pense grande. <b>Seja Denizard!</b></h2>
+        <div class="cta__phone">
+          <span>Central de Matrículas</span>
+          <a href="tel:+559221212000" class="cta__num">(92) 2121-2000</a>
+          <div class="cta__btns">
+            <a class="btn btn--gold" href="https://wa.me/559221212000" target="_blank" rel="noopener">Falar no WhatsApp</a>
+            <button class="btn btn--ghost" id="copy-phone" data-copy="(92) 2121-2000">Copiar número</button>
+          </div>
+        </div>
+        <ul class="cta__info">
+          <li><span>Instagram</span><a href="https://www.instagram.com/denizard.rivail.oficial/" target="_blank" rel="noopener">@denizard.rivail.oficial</a></li>
+          <li><span>Site</span><a href="https://www.denizardrivail.com" target="_blank" rel="noopener">www.denizardrivail.com</a></li>
+          <li><span>Endereço</span>Estrada Torquato Tapajós, 5238 · Flores · Manaus/AM</li>
+        </ul>
+        <div class="cta__idt">
+          <img src="assets/img/logo-idt.png" alt="IDT Instituto Denizard Técnico" loading="lazy" width="131" height="201">
+          <p>Também conheça o <b>Instituto Denizard Técnico</b>: <a href="https://www.instagram.com/denizardtecnico/" target="_blank" rel="noopener">@denizardtecnico</a> · <a href="https://www.denizardtecnico.com" target="_blank" rel="noopener">www.denizardtecnico.com</a></p>
+        </div>
+      </div>
+      <footer class="foot">
+        <span>Instituto Denizard Rivail · “A educação é a base da vida”</span>
+        <span>Campanha Matrículas 2027 · desenvolvida por <b>BRITTO<i>*</i> GROUP</b></span>
+      </footer>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" aria-label="Fechar">×</button>
+    <img alt="">
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../assets/vendor/gsap.min.js"></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="../assets/vendor/lenis.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
