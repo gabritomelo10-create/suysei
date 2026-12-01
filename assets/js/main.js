@@ -164,7 +164,7 @@ if (!finePointer && !reduced) {
     window.dispatchEvent(new CustomEvent('tilt', { detail: { x: g * .5, y: b * .5 } }));
   });
   // cards com tilt: giram em 3D conforme passam pela tela
-  $$('[data-tilt]').forEach((el) => {
+  $$('[data-tilt]:not(.pillar)').forEach((el) => {
     const amt = el.dataset.tilt === 'soft' ? 5 : 8;
     gsap.fromTo(el, { transformPerspective: 900, rotationX: amt, rotationY: -amt * .25 }, {
       rotationX: -amt * .5, rotationY: amt * .2, ease: 'none',
