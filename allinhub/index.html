@@ -49,28 +49,26 @@
   <main>
     <!-- ============ HERO: o símbolo nasce do grid e vira prédio ============ -->
     <section class="hero" id="hero">
-      <div class="hero__sticky">
-        <canvas class="hero__gl" id="hero-gl"></canvas>
-        <div class="hero__vignette" aria-hidden="true"></div>
-        <div class="hero__top">
-          <span class="eyebrow">01 — Apresentação da marca</span>
-          <span class="eyebrow">Manaus · Amazonas</span>
+      <div class="hero__stage">
+        <canvas class="hero__gl" id="hero-gl" aria-hidden="true"></canvas>
+        <div class="hero__flash" aria-hidden="true"></div>
+        <div class="hero__brand" id="hero-brand">
+          <canvas class="hero__pattern" id="hero-pattern" aria-hidden="true"></canvas>
+          <div class="hero__glow" aria-hidden="true"></div>
+          <div class="hero__center">
+            <h1 class="hero__logo" data-logo="horizontal-dark" role="img" aria-label="All In Hub"></h1>
+            <p class="hero__be"><span class="hero__be1">Brand Experience</span><span class="hero__be2">by <b>BRITTO<i>*</i> GROUP</b></span></p>
+          </div>
         </div>
-        <div class="hero__copy">
-          <h1 class="hero__title">
-            <span class="hero__logo" data-logo="horizontal-dark" role="img" aria-label="All In Hub"></span>
-            <span class="hero__claim">A Plataforma de Alta Performance Empresarial <em>do Norte do Brasil.</em></span>
-          </h1>
+        <p class="hero__caption" id="hero-caption" aria-hidden="true"><span></span></p>
+        <div class="hero__ui">
+          <button class="hero__btn" id="hero-skip">Pular</button>
+          <button class="hero__btn" id="hero-replay" hidden>Rever o voo</button>
         </div>
+        <div class="hero__hint"><span class="hero__mouse"></span>Role para conhecer a marca</div>
         <div class="hero__ticker" aria-hidden="true">
           <div class="ticker__row"><span>Experiência</span><i>/</i><span>Eficiência</span><i>/</i><span>Potencialização</span><i>/</i><span>Experiência</span><i>/</i><span>Eficiência</span><i>/</i><span>Potencialização</span><i>/</i></div>
         </div>
-        <a class="credit" href="#britto" data-magnetic>
-          <span class="credit__label">Desenvolvido por</span>
-          <span class="credit__name">BRITTO<i>*</i> GROUP</span>
-          <span class="credit__desc">Identidade visual, brandbook e apresentação interativa</span>
-        </a>
-        <div class="hero__hint"><span class="hero__mouse"></span>Role para construir</div>
       </div>
     </section>
 
@@ -431,7 +429,6 @@
           <p class="appcat__tip">Arraste para girar</p>
         </div>
         <div class="appcat__photos">
-          <figure class="aphoto aphoto--lead" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/fachada.webp" alt="Fachada do All In Hub à noite com o símbolo verde iluminado" loading="lazy"></div><figcaption><b>Fachada</b>Letreiro iluminado</figcaption></figure>
           <figure class="aphoto aphoto--lead" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/placa.webp" alt="Placa de sinalização Auditório 01 com seta e grid" loading="lazy"></div><figcaption><b>Sinalização</b>Wayfinding interno</figcaption></figure>
         </div>
       </div>

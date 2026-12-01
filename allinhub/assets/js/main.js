@@ -1,6 +1,6 @@
 import { mountBrand, logo } from './brand.js';
 import { SYMBOL, PARTS } from './brand-paths.js';
-import { initHero } from './hero3d.js';
+import { initFlight, T as FT } from './flight.js';
 import { initPattern } from './pattern.js';
 
 const { gsap, ScrollTrigger, Lenis } = window;
@@ -43,25 +43,39 @@ gsap.to(lg.querySelector('path'), { opacity: 1, duration: .8, delay: 1.1 });
 const loads = [document.fonts.ready, new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r)))];
 gsap.to(counter, { v: 90, duration: 1.8, ease: 'power1.out', onUpdate: () => { num.textContent = Math.round(counter.v); } });
 
-/* ---------------- hero ---------------- */
-const hero = initHero($('#hero-gl'));
-const heroState = { v: 0 };
-function playHero() {
-  gsap.fromTo(heroState, { v: 0 }, { v: 1, duration: reduced ? .01 : 4.2, ease: 'none', onUpdate: () => hero.setIntro(heroState.v) });
-  gsap.from('.hero__logo', { opacity: 0, y: 30, duration: 1.2, delay: 1.4, ease: 'expo.out' });
-  gsap.from('.hero__claim', { opacity: 0, y: 30, duration: 1.2, delay: 1.7, ease: 'expo.out' });
-  gsap.from('.hero__top, .credit, .hero__ticker, .hero__hint', { opacity: 0, y: 20, duration: 1.2, stagger: .08, delay: 2.2, ease: 'expo.out' });
+/* ---------------- hero: o voo do globo até a placa ---------------- */
+const flight = initFlight($('#hero-gl')).catch((e) => { console.warn('voo 3D indisponível', e); return null; });
+initPattern($('#hero-pattern'));
+const caption = $('#hero-caption span');
+const say = (txt) => () => { caption.textContent = txt; gsap.fromTo(caption, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5 }); };
+let film = null;
+function buildFilm(fl) {
+  const tl = gsap.timeline({ paused: true, onComplete: () => { fl?.setRunning(false); $('#hero-skip').hidden = true; $('#hero-replay').hidden = false; } });
+  if (fl) tl.fromTo(fl.state, { t: 0 }, { t: FT.end, duration: FT.end, ease: 'none' }, 0);
+  tl.set('#hero-gl', { opacity: 1 }, 0).set('#hero-brand', { opacity: 0 }, 0).set('.hero__hint', { opacity: 0 }, 0).set('#hero-caption', { opacity: 1 }, 0)
+    .add(say('Brasil'), .2).add(say('Região Norte'), 1.6).add(say('Manaus · AM'), 2.7)
+    .to('.hero__flash', { opacity: 1, duration: .3, ease: 'power2.in' }, FT.cut - .3).to('.hero__flash', { opacity: 0, duration: .8, ease: 'power2.out' }, FT.cut)
+    .add(say('All In Hub'), FT.cut + .5)
+    .to('#hero-caption', { opacity: 0, duration: .4 }, FT.end - .9)
+    .fromTo('#hero-brand', { opacity: 0 }, { opacity: 1, duration: .9, ease: 'power2.inOut' }, FT.end - .7)
+    .to('#hero-gl', { opacity: 0, duration: .9 }, FT.end - .4)
+    .fromTo('.hero__logo', { scale: 2.1, filter: 'blur(10px)' }, { scale: 1, filter: 'blur(0px)', duration: 1.6, ease: 'expo.out' }, FT.end - .7)
+    .fromTo('.hero__be1', { letterSpacing: '1.4em', opacity: 0 }, { letterSpacing: '.62em', opacity: 1, duration: 1.6, ease: 'expo.out' }, FT.end + .3)
+    .fromTo('.hero__be2', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, FT.end + .8)
+    .to('.hero__hint', { opacity: 1, duration: .8 }, FT.end + 1.2);
+  return tl;
 }
-ScrollTrigger.create({
-  trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: true,
-  onUpdate: (st) => {
-    hero.setProgress(st.progress);
-    gsap.set('.hero__copy', { opacity: 1 - seg(st.progress, .12, .42), y: -seg(st.progress, .12, .5) * 60 });
-    gsap.set('.hero__hint', { opacity: 1 - seg(st.progress, 0, .15) });
-  },
-});
+async function playHero() {
+  const fl = await flight;
+  film = buildFilm(fl); window.__film = film;
+  if (reduced || !fl) film.progress(1); else film.play(0);
+}
+$('#hero-skip').addEventListener('click', () => film?.progress(1));
+$('#hero-replay').addEventListener('click', async () => { const fl = await flight; fl?.setRunning(true); $('#hero-skip').hidden = false; $('#hero-replay').hidden = true; film?.restart(); });
+// rolar durante o voo pula para a assinatura
+ScrollTrigger.create({ trigger: '#hero', start: 'top -15%', onEnter: () => { if (film && film.progress() < 1) film.progress(1); } });
 
-Promise.all([...loads, new Promise((r) => setTimeout(r, 1900))]).then(() => {
+Promise.all([...loads, flight, new Promise((r) => setTimeout(r, 1900))]).then(() => {
   gsap.to(counter, { v: 100, duration: .4, onUpdate: () => { num.textContent = Math.round(counter.v); } });
   setTimeout(() => {
     $('#loader').classList.add('is-done'); document.body.classList.remove('is-loading');
@@ -93,7 +107,7 @@ if (finePointer) {
 /* ---------------- nav e progresso ---------------- */
 gsap.to('.progress span', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
 let lastY = 0;
-ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => { const y = s.scroll(), nav = $('#nav'); nav.classList.toggle('is-hidden', y > lastY && y > 500); nav.classList.toggle('is-solid', y > innerHeight * 1.6); lastY = y; } });
+ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => { const y = s.scroll(), nav = $('#nav'); nav.classList.toggle('is-hidden', y > lastY && y > 500); nav.classList.toggle('is-solid', y > innerHeight * .8); lastY = y; } });
 $$('.nav__links a').forEach((a) => {
   const sec = $(a.getAttribute('href')); if (!sec) return;
   ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => a.classList.toggle('is-active', s.isActive) });
