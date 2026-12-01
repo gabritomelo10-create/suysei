@@ -342,7 +342,11 @@ gsap.from('.swatch', { y: 60, opacity: 0, stagger: .06, duration: 1.2, ease: 'ex
 })();
 
 /* ---------------- tom de voz ---------------- */
-$$('.vpair').forEach((b) => b.addEventListener('click', () => { if (!finePointer) b.classList.toggle('is-on'); }));
+$$('.vpair').forEach((b) => {
+  b.addEventListener('click', () => { if (!finePointer) b.classList.toggle('is-on'); });
+  // no toque não há hover: a frase certa aparece quando o cartão chega ao meio da tela
+  if (!finePointer) ScrollTrigger.create({ trigger: b, start: 'top 62%', end: 'bottom 20%', onToggle: (st) => b.classList.toggle('is-on', st.isActive) });
+});
 
 /* ---------------- ecossistema ---------------- */
 (() => {

@@ -583,3 +583,37 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .verde__note { display: none; }
   .verde__ticks { margin-top: 12px; }
 }
+
+/* ---------- celular: ajustes finos ---------- */
+@media (max-width: 760px) {
+  /* versões: os controles viram grades de largura total, sem botão sozinho numa linha */
+  .versions__ui { display: grid; gap: 8px; }
+  .versions__ui .seg { display: grid; width: 100%; border-radius: 14px; }
+  .versions__ui .seg:first-child { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .versions__ui .seg:last-child { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .versions__ui .seg button { padding: 10px 4px; font-size: 10.5px; letter-spacing: .08em; border-radius: 10px; }
+  /* paleta: o último neutro ocupa a linha inteira */
+  .palette__row .swatch:last-child { grid-column: 1 / -1; min-height: 110px; }
+  .swatch { min-height: 128px; }
+  .palette__head { display: grid; gap: 4px; }
+  /* ecossistema: as frentes ficam dentro da tela */
+  .eco__map { width: 100%; max-width: 360px; }
+  .eco__node[data-eco="1"] { --x: 79% !important; }
+  .eco__node[data-eco="3"] { --x: 19% !important; }
+  .eco__node { padding: 9px 12px; font-size: 10.5px; letter-spacing: .1em; }
+  .eco__panel h3 { font-size: 30px; }
+  .eco__panel dd { font-size: 16px; }
+  /* tom de voz: cartões mais baixos, a frase certa entra sozinha ao rolar */
+  .vpair { min-height: 132px; padding: 20px 22px; }
+  .voice__close { margin: 9vh auto; }
+  /* a casa: letras e passos com respiro */
+  .casa__steps { margin-top: 14px; }
+  .casa__svg { max-height: 42vh; }
+  /* síntese */
+  .floor { padding: 12px 16px; }
+  .synth__end { font-size: 24px; }
+  /* tipografia */
+  .typo__weights { font-size: clamp(30px, 9vw, 40px); gap: 2px 16px; }
+  .hier__row { padding: 16px 0; }
+  .tester { padding: 18px; }
+}

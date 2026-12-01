@@ -80,11 +80,11 @@ async function buildGlobe() {
   const camera = new THREE.PerspectiveCamera(36, 1, .001, 200);
   return {
     scene, camera,
-    update(t, now) {
+    update(t, now, narrow) {
       const k = ease(seg(t, 0, T.globe));
       // o planeta gira até Manaus ficar de frente; a câmera mergulha e se inclina como um drone
       // parado no topo da página, o planeta gira devagar sozinho
-      earth.rotation.y = -MANAUS.lon * DEG + (1 - k) * (1.5 + Math.sin(now * .00012) * .35);
+      earth.rotation.y = -MANAUS.lon * DEG + (1 - k) * ((narrow ? .2 : 1.5) + Math.sin(now * .00012) * (narrow ? .15 : .35));
       earth.rotation.x = MANAUS.lat * DEG + (1 - k) * .35;
       const dist = THREE.MathUtils.lerp(4.4, 1.32, Math.pow(k, 1.4));
       camera.position.set(0, (1 - k) * .3 + k * .04, dist);
