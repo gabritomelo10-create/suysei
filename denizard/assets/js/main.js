@@ -158,6 +158,31 @@ $$('.nav__links a').forEach((a) => { const sec = $(a.getAttribute('href')); if (
   ScrollTrigger.create({ trigger: '#week', start: 'top 75%', once: true, onEnter: () => { [1, 2, 0].forEach((k, n) => setTimeout(() => show(k), 900 * (n + 1))); } });
 })();
 
+/* ---------------- outdoors: percorrendo a avenida ---------------- */
+(() => {
+  const track = $('#od-track'), boards = $$('[data-od]'), bar = $('#od-bar'), sky = $('.outdoors__sky');
+  const offset = (b) => { const r = b.getBoundingClientRect(); return (r.left + r.width / 2 - innerWidth / 2) / innerWidth; };
+  const glare = () => boards.forEach((b) => b.style.setProperty('--glare', `${50 + offset(b) * 120}%`));
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 1001px)', () => {
+    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+    ScrollTrigger.create({
+      trigger: '.outdoors', start: 'top top', end: 'bottom bottom', invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        const x = -dist() * self.progress;
+        gsap.set(track, { x });
+        sky.style.setProperty('--road', `${x * 1.6}px`);
+        bar.style.transform = `scaleX(${self.progress})`;
+        boards.forEach((b) => { const d = offset(b); gsap.set(b, { rotationY: Math.max(-28, Math.min(28, d * -34)), z: -Math.abs(d) * 160 }); });
+        glare();
+      },
+    });
+    return () => gsap.set([track, ...boards], { clearProps: 'transform' });
+  });
+  mm.add('(max-width: 1000px)', () => { track.addEventListener('scroll', glare, { passive: true }); glare(); return () => track.removeEventListener('scroll', glare); });
+  if (!reduced) gsap.from('.outdoors__head > *', { y: 40, opacity: 0, stagger: .08, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.outdoors', start: 'top 70%' } });
+})();
+
 /* ---------------- revelações e tilt ---------------- */
 if (!reduced) {
   ['.future__head', '.segs__head', '.integral__head', '.wins__head', '.news__head'].forEach((s) => gsap.from(`${s} > *`, { y: 40, opacity: 0, stagger: .08, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 85%' } }));
