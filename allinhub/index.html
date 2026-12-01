@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All In Hub — Apresentação da Marca</title>
+  <meta name="description" content="Apresentação interativa da marca All In Hub — a Plataforma de Alta Performance Empresarial do Norte do Brasil.">
+  <meta name="theme-color" content="#121416">
+  <link rel="icon" href="assets/img/brand/favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/Duplet-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Duplet-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../assets/vendor/three.module.min.js",
+        "three/addons/": "../assets/vendor/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- ============ LOADER: o projeto antes do prédio ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader__grid" id="loader-grid" viewBox="0 0 400 230"></svg>
+    <div class="loader__count"><span id="loader-num">0</span><small>%</small></div>
+    <div class="loader__caption">Antes de existir um prédio, existe um projeto.</div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span><span class="cursor__label"></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__brand" aria-label="All In Hub, voltar ao início"><span class="nav__logo" data-logo="horizontal-dark"></span></a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#pilares">Pilares</a>
+      <a href="#casa">A casa</a>
+      <a href="#verde">Cores</a>
+      <a href="#tipografia">Tipografia</a>
+      <a href="#pattern">Pattern</a>
+      <a href="#voz">Tom de voz</a>
+      <a href="#aplicacoes">Aplicações</a>
+    </nav>
+    <span class="nav__meta">Brandbook · 2026</span>
+  </header>
+
+  <main>
+    <!-- ============ HERO: o símbolo nasce do grid e vira prédio ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__sticky">
+        <canvas class="hero__gl" id="hero-gl"></canvas>
+        <div class="hero__vignette" aria-hidden="true"></div>
+        <div class="hero__top">
+          <span class="eyebrow">01 — Apresentação da marca</span>
+          <span class="eyebrow">Manaus · Amazonas</span>
+        </div>
+        <div class="hero__copy">
+          <h1 class="hero__title">
+            <span class="hero__logo" data-logo="horizontal-dark" role="img" aria-label="All In Hub"></span>
+            <span class="hero__claim">A Plataforma de Alta Performance Empresarial <em>do Norte do Brasil.</em></span>
+          </h1>
+        </div>
+        <div class="hero__ticker" aria-hidden="true">
+          <div class="ticker__row"><span>Experiência</span><i>/</i><span>Eficiência</span><i>/</i><span>Potencialização</span><i>/</i><span>Experiência</span><i>/</i><span>Eficiência</span><i>/</i><span>Potencialização</span><i>/</i></div>
+        </div>
+        <a class="credit" href="#britto" data-magnetic>
+          <span class="credit__label">Desenvolvido por</span>
+          <span class="credit__name">BRITTO<i>*</i> GROUP</span>
+          <span class="credit__desc">Identidade visual, brandbook e apresentação interativa</span>
+        </a>
+        <div class="hero__hint"><span class="hero__mouse"></span>Role para construir</div>
+      </div>
+    </section>
+
+    <!-- ============ O QUE É ============ -->
+    <section class="intro" id="o-que-e">
+      <div class="intro__grid">
+        <div class="intro__head">
+          <span class="eyebrow">02 — O que é o All In Hub</span>
+          <h2 class="display" data-split>Mais do que um prédio, um ecossistema.</h2>
+        </div>
+        <div class="intro__body">
+          <p class="lead" data-reveal>O All In Hub é uma plataforma empresarial premium, criada para oferecer estrutura, operação e ambiente capazes de acelerar negócios e posicionamento.</p>
+          <ul class="intro__list">
+            <li data-reveal><b>Eventos</b> geram autoridade.</li>
+            <li data-reveal><b>Conexões</b> geram oportunidades.</li>
+            <li data-reveal><b>Negócios</b> ganham performance.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="intro__statement" data-words>O empresário não aluga espaço. <strong>Ele entra em um ambiente preparado para crescimento.</strong></p>
+    </section>
+
+    <!-- ============ MANIFESTO: tudo converge ============ -->
+    <section class="mani" id="manifesto">
+      <div class="mani__pin">
+        <canvas class="mani__lines" id="mani-lines" aria-hidden="true"></canvas>
+        <div class="mani__inner">
+          <span class="eyebrow">03 — Manifesto</span>
+          <div class="mani__text" id="mani-text">
+            <p>Acreditamos que <mark>nada cresce isolado.</mark></p>
+            <p>Ideias ganham força quando <mark>circulam.</mark> Soluções se tornam maiores quando são <mark>compartilhadas.</mark> Velocidade nasce quando caminhos <mark>convergem.</mark></p>
+            <p>O All In Hub existe para ser esse <mark>ponto de convergência.</mark></p>
+            <p>Aqui, compartilhar não enfraquece. <mark class="big">Multiplica.</mark></p>
+            <p>Quando mentes, empresas e soluções se conectam, o impacto deixa de ser linear e passa a ser <mark>exponencial.</mark></p>
+            <p>Porque crescimento não é sobre fazer mais sozinho. É sobre <mark>ir mais longe juntos — e mais rápido.</mark></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PILARES: três pôsteres, scroll horizontal ============ -->
+    <section class="pillars" id="pilares">
+      <div class="pillars__pin">
+        <div class="pillars__head">
+          <span class="eyebrow">04 — Os três pilares</span>
+          <h2 class="display">O que o mercado sente ao ouvir <em>All In Hub.</em></h2>
+          <div class="pillars__bar"><span id="pillars-bar"></span></div>
+        </div>
+        <div class="pillars__track" id="pillars-track">
+          <article class="poster poster--exp" data-tilt>
+            <div class="poster__grid" aria-hidden="true"></div>
+            <span class="poster__n">01</span>
+            <span class="poster__k">Experiência</span>
+            <p class="poster__quote">“O evento vai ser no All In Hub.”</p>
+            <h3 class="poster__title"><small>Se não entrega uma</small> Experiência fora da curva <small>não combina com o Hub.</small></h3>
+            <ul class="poster__list"><li>Evento premium</li><li>Público seleto</li><li>Ambiente fora da curva</li></ul>
+            <p class="poster__foot">All In Hub é selo de qualidade de eventos.</p>
+          </article>
+          <article class="poster poster--efi" data-tilt>
+            <div class="poster__grid" aria-hidden="true"></div>
+            <span class="poster__n">02</span>
+            <span class="poster__k">Eficiência</span>
+            <p class="poster__quote">“Faz no All In Hub.”</p>
+            <h3 class="poster__title"><small>O cliente apresenta.</small> O Hub resolve.</h3>
+            <ul class="poster__list"><li>Organizado</li><li>Profissional</li><li>Estrutura pronta</li></ul>
+            <p class="poster__foot">Ele se preocupa com o conteúdo. O Hub resolve o resto.</p>
+          </article>
+          <article class="poster poster--pot" data-tilt>
+            <div class="poster__grid" aria-hidden="true"></div>
+            <span class="poster__n">03</span>
+            <span class="poster__k">Potencialização</span>
+            <p class="poster__quote">“Evento lá gera resultado.”</p>
+            <h3 class="poster__title"><small>Evento bom é o que</small> Gera resultado.</h3>
+            <ul class="poster__list"><li>Autoridade</li><li>Vendas</li><li>Posicionamento</li></ul>
+            <p class="poster__foot">O evento deixa de ser custo. Vira investimento.</p>
+          </article>
+          <article class="poster poster--arrive">
+            <span class="poster__k">Símbolo de chegada</span>
+            <h3 class="poster__title poster__title--light">“Um dia meu evento será no All In Hub.”</h3>
+            <p class="poster__foot">O prédio não é apenas estrutura. É meta empresarial, símbolo de crescimento e selo de autoridade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEMA x SOLUÇÃO ============ -->
+    <section class="compare" id="solucao">
+      <div class="compare__head">
+        <span class="eyebrow">05 — O problema e a solução</span>
+        <h2 class="display" data-split>Cada evento precisava ser montado do zero.</h2>
+        <p class="lead" data-reveal>Hotéis com estrutura antiquada. Coworkings improvisados. Centros de convenção engessados. O All In Hub nasce para eliminar essa fricção. <span class="desk-only">Arraste para comparar.</span></p>
+      </div>
+      <div class="compare__box" id="compare" style="--x: 50%">
+        <div class="compare__side compare__side--old">
+          <span class="compare__tag">Espaços tradicionais</span>
+          <ol>
+            <li><b>Montar o evento</b>O cliente aluga o espaço e monta a operação: técnica, testes, fornecedores.</li>
+            <li><b>Estrutura como projeto</b>Telão, som e luz contratados à parte, a cada evento.</li>
+            <li><b>CX por conta do cliente</b>A experiência do participante fica com o cliente e seus fornecedores.</li>
+            <li><b>Fornecedor a cada vez</b>Para elevar o nível, é preciso caçar soluções no mercado.</li>
+            <li><b>Só o dia do evento</b>Forte no “dia”, sem presença contínua depois.</li>
+          </ol>
+        </div>
+        <div class="compare__side compare__side--hub">
+          <span class="compare__tag">All In Hub</span>
+          <ol>
+            <li><b>Chegar e acontecer</b>Telão de LED, som, iluminação e equipe técnica de alto nível já prontos.</li>
+            <li><b>Estrutura como padrão</b>Experiência plug-and-play, integrada e operada por time qualificado.</li>
+            <li><b>Pacotes premium com CX</b>Jornada, ritmo, ambientação e recepção pensados para NPS 10.</li>
+            <li><b>Time de impacto ao lado</b>Empresas incubadas prontas para amplificar o evento, se você quiser.</li>
+            <li><b>Conteúdo contínuo</b>Estúdios de podcast para transformar eventos em presença todo mês.</li>
+          </ol>
+        </div>
+        <button class="compare__handle" id="compare-handle" aria-label="Arrastar para comparar" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></button>
+      </div>
+    </section>
+
+    <!-- ============ A CASA: A • I • H ============ -->
+    <section class="casa" id="casa">
+      <div class="casa__pin">
+        <div class="casa__copy">
+          <span class="eyebrow">06 — O logotipo</span>
+          <h2 class="display">A casa.</h2>
+          <ol class="casa__steps" id="casa-steps">
+            <li class="is-active"><b>A • I • H</b>O símbolo nasce da união das letras de All • In • Hub.</li>
+            <li><b>Uma estrutura sólida</b>O I é a perna que o A e o H compartilham: as três letras se apoiam umas nas outras.</li>
+            <li><b>Uma casa</b>Juntas, formam a silhueta de uma casa: base empresarial, estrutura, pertencimento.</li>
+            <li><b>O lugar de crescer</b>É onde empresários encontram suporte para crescer.</li>
+          </ol>
+        </div>
+        <div class="casa__stage">
+          <svg class="casa__svg" id="casa-svg" viewBox="-120 -260 1240 1000" aria-label="Construção do símbolo All In Hub a partir das letras A, I e H"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VERSÕES ============ -->
+    <section class="versions" id="versoes">
+      <div class="versions__head">
+        <span class="eyebrow">07 — Assinaturas</span>
+        <h2 class="display" data-split>Versões da marca.</h2>
+        <p class="lead" data-reveal>Horizontal para leitura em linha, vertical para espaços altos, símbolo isolado para avatares, ícones e selos. Sempre a partir dos arquivos oficiais, sem redesenhar.</p>
+      </div>
+      <div class="versions__ui">
+        <div class="seg" role="group" aria-label="Versão">
+          <button class="is-active" data-v="horizontal">Horizontal</button>
+          <button data-v="vertical">Vertical</button>
+          <button data-v="symbol">Símbolo</button>
+        </div>
+        <div class="seg" role="group" aria-label="Fundo">
+          <button class="is-active" data-bg="light">Concreto</button>
+          <button data-bg="dark">Grafite</button>
+          <button data-bg="green">Verde</button>
+          <button data-bg="gold">Dourado</button>
+        </div>
+      </div>
+      <div class="versions__canvas" id="versions-canvas" data-bg="light" data-tilt="soft">
+        <div class="versions__grid" aria-hidden="true"></div>
+        <div class="versions__logo" id="versions-logo"></div>
+        <span class="versions__label" id="versions-label">Horizontal · positiva</span>
+      </div>
+      <div class="donts">
+        <h3 class="subhead">Usos incorretos</h3>
+        <div class="donts__grid">
+          <figure class="dont"><div class="dont__art"><span data-logo="horizontal" style="transform: scaleX(1.45)"></span></div><figcaption>Não distorcer</figcaption></figure>
+          <figure class="dont"><div class="dont__art"><span data-logo="horizontal" class="dont--hue"></span></div><figcaption>Não usar cores fora do padrão</figcaption></figure>
+          <figure class="dont"><div class="dont__art"><span data-logo="horizontal" style="transform: rotate(-14deg)"></span></div><figcaption>Não rotacionar</figcaption></figure>
+          <figure class="dont"><div class="dont__art dont__art--busy"><span data-logo="horizontal" style="opacity:.35"></span></div><figcaption>Não aplicar com baixo contraste</figcaption></figure>
+          <figure class="dont"><div class="dont__art"><span data-logo="horizontal" class="dont--shadow"></span></div><figcaption>Não aplicar efeitos</figcaption></figure>
+          <figure class="dont"><div class="dont__art"><span data-logo="horizontal" class="dont--outline"></span></div><figcaption>Não usar apenas contorno</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O VERDE: o Norte ============ -->
+    <section class="verde" id="verde">
+      <div class="verde__hero">
+        <figure class="verde__map" data-parallax-wrap><img src="assets/img/mockups/story-norte.webp" alt="Mapa do Brasil com a Região Norte iluminada em verde" loading="lazy"></figure>
+        <div class="verde__copy">
+          <span class="eyebrow">08 — O verde All In</span>
+          <h2 class="display" data-split>O Norte como nova força empresarial.</h2>
+          <p class="lead" data-reveal>Durante décadas, empresários precisavam sair da região para acessar conhecimento, estrutura e eventos de alto nível. O All In Hub muda esse cenário.</p>
+          <p class="verde__big" data-words>O crescimento empresarial <strong>agora acontece aqui.</strong></p>
+          <p data-reveal>Não é um verde ambientalista ou decorativo. É o verde da expansão empresarial e da transformação econômica: orgulho regional, força empresarial, crescimento possível.</p>
+        </div>
+      </div>
+
+      <div class="palette">
+        <div class="palette__head">
+          <h3 class="subhead">Paleta oficial</h3>
+          <p>Clique para copiar o código.</p>
+        </div>
+        <div class="palette__main">
+          <button class="swatch swatch--xl" data-hex="#00602E" style="--c:#00602E"><span class="swatch__name">Deep Green</span><span class="swatch__hex">#00602E</span><span class="swatch__desc">Solidez, estrutura e maturidade empresarial.</span></button>
+          <button class="swatch swatch--xl" data-hex="#67C465" style="--c:#67C465; --t:#0f2a14"><span class="swatch__name">Energy Green</span><span class="swatch__hex">#67C465</span><span class="swatch__desc">Energia, crescimento e transformação.</span></button>
+        </div>
+        <div class="palette__row">
+          <button class="swatch" data-hex="#CCA950" style="--c:#CCA950; --t:#2a2110"><span class="swatch__name">Metallic Gold</span><span class="swatch__hex">#CCA950</span></button>
+          <button class="swatch" data-hex="#E5C798" style="--c:#E5C798; --t:#2a2110"><span class="swatch__name">Soft Wood</span><span class="swatch__hex">#E5C798</span></button>
+          <button class="swatch" data-hex="#2A2E31" style="--c:#2A2E31"><span class="swatch__name">Architectural Black</span><span class="swatch__hex">#2A2E31</span></button>
+          <button class="swatch" data-hex="#6A7076" style="--c:#6A7076"><span class="swatch__name">Graphite Core</span><span class="swatch__hex">#6A7076</span></button>
+          <button class="swatch" data-hex="#E5E5E5" style="--c:#E5E5E5; --t:#2A2E31"><span class="swatch__name">Concrete Light</span><span class="swatch__hex">#E5E5E5</span></button>
+        </div>
+        <div class="palette__grads">
+          <div class="grad" style="--g: linear-gradient(90deg, #00602E, #67C465)"><span>Gradient #1</span></div>
+          <div class="grad" style="--g: linear-gradient(90deg, #2A2E31, #6A7076 50%, #2A2E31)"><span>Gradient #2</span></div>
+          <div class="grad grad--dark" style="--g: linear-gradient(90deg, #CCA950, #E5C798)"><span>Gradient #3</span></div>
+        </div>
+      </div>
+
+      <div class="ratio" id="ratio">
+        <div class="ratio__head">
+          <h3 class="subhead">70 / 30</h3>
+          <p>Os neutros dão peso e sofisticação; o verde conduz o olhar e comunica crescimento. <b>O verde nunca domina totalmente.</b> Arraste para testar a proporção.</p>
+        </div>
+        <div class="ratio__bar" id="ratio-bar" style="--r: 30">
+          <div class="ratio__neutral"><span>Neutros <b id="ratio-n">70%</b></span></div>
+          <div class="ratio__green"><span>Verde <b id="ratio-g">30%</b></span></div>
+          <input type="range" min="5" max="95" value="30" id="ratio-input" aria-label="Proporção de verde">
+        </div>
+        <p class="ratio__verdict" id="ratio-verdict">Na medida: o verde como energia e destaque.</p>
+      </div>
+    </section>
+
+    <!-- ============ TIPOGRAFIA ============ -->
+    <section class="typo" id="tipografia">
+      <div class="typo__head">
+        <span class="eyebrow">09 — Tipografia</span>
+        <h2 class="display" data-split>Duplet.</h2>
+        <p class="lead" data-reveal>Uma família geométrica, direta e firme, como a marca fala. Do Extrabold dos títulos ao Extralight das assinaturas, seis pesos para construir hierarquia sem precisar de outra fonte.</p>
+      </div>
+      <div class="typo__weights" id="typo-weights">
+        <span style="font-weight:200">Extralight</span>
+        <span style="font-weight:300">Light</span>
+        <span style="font-weight:400">Regular</span>
+        <span style="font-weight:600">Semibold</span>
+        <span style="font-weight:700">Bold</span>
+        <span style="font-weight:800">Extrabold</span>
+      </div>
+      <div class="tester">
+        <div class="tester__ui">
+          <label>Teste o texto<input type="text" id="tt-text" value="O cliente apresenta. O Hub resolve." maxlength="70"></label>
+          <label>Peso <output id="tt-wlabel">Extrabold</output><input type="range" id="tt-weight" min="0" max="5" step="1" value="5"></label>
+          <label>Tamanho <output id="tt-slabel">88 px</output><input type="range" id="tt-size" min="24" max="160" value="88"></label>
+          <div class="seg seg--dark" role="group" aria-label="Caixa">
+            <button class="is-active" data-case="upper">Caixa alta</button>
+            <button data-case="none">Normal</button>
+          </div>
+        </div>
+        <p class="tester__out" id="tt-out">O cliente apresenta. O Hub resolve.</p>
+      </div>
+      <div class="hier">
+        <div class="hier__row"><span class="hier__k">Títulos</span><p class="hier__t1">Evento bom é o que gera resultado.</p><span class="hier__spec">Extrabold · caixa alta</span></div>
+        <div class="hier__row"><span class="hier__k">Apoio</span><p class="hier__t2">Se não entrega uma experiência fora da curva, não combina com o Hub.</p><span class="hier__spec">Light · frases de apoio</span></div>
+        <div class="hier__row"><span class="hier__k">Rótulos</span><p class="hier__t3">Experiência / Eficiência / Potencialização</p><span class="hier__spec">Bold · espaçado</span></div>
+        <div class="hier__row"><span class="hier__k">Texto</span><p class="hier__t4">Um ambiente preparado para grandes apresentações. Estrutura que eleva o nível do evento.</p><span class="hier__spec">Regular · leitura</span></div>
+      </div>
+    </section>
+
+    <!-- ============ PATTERN ============ -->
+    <section class="pattern" id="pattern">
+      <canvas class="pattern__gl" id="pattern-canvas" aria-hidden="true"></canvas>
+      <div class="pattern__copy">
+        <span class="eyebrow">10 — Pattern</span>
+        <h2 class="display">A construção dos negócios.</h2>
+        <p class="lead">O pattern nasce dos grids usados em projetos arquitetônicos e técnicos. O grid inclinado tem a mesma inclinação das pernas do símbolo: é dele que a casa nasce.</p>
+        <p class="pattern__motto">Antes de existir um prédio, existe um projeto. <b>Antes de um negócio crescer, existe um plano.</b></p>
+        <div class="pattern__ui">
+          <div class="seg seg--dark" role="group" aria-label="Aplicação">
+            <button class="is-active" data-pt="dark">Grafite</button>
+            <button data-pt="green">Verde</button>
+            <button data-pt="light">Concreto</button>
+          </div>
+          <button class="chip" id="pattern-mono" aria-pressed="false">Monograma na trama</button>
+        </div>
+        <p class="pattern__hint">Mova o cursor (ou o dedo) para deformar a trama.</p>
+      </div>
+    </section>
+
+    <!-- ============ TOM DE VOZ ============ -->
+    <section class="voice" id="voz">
+      <div class="voice__head">
+        <span class="eyebrow">11 — Tom de voz</span>
+        <h2 class="display" data-split>O impacto é percebido, não prometido.</h2>
+        <div class="voice__traits">
+          <span>Direta</span><span>Empresarial</span><span>Objetiva</span><span>Segura</span><span>Concreta</span>
+        </div>
+        <p class="lead" data-reveal>Sem promessas vazias. Sem frases motivacionais genéricas. Sem discurso de networking. A marca mostra o que acontece.</p>
+      </div>
+      <div class="voice__pairs">
+        <button class="vpair" data-reveal><span class="vpair__no">Evento incrível</span><span class="vpair__yes">Um ambiente preparado para grandes apresentações.</span></button>
+        <button class="vpair" data-reveal><span class="vpair__no">Experiência transformadora</span><span class="vpair__yes">Um espaço pensado para experiências imersivas.</span></button>
+        <button class="vpair" data-reveal><span class="vpair__no">Evento que vai mudar sua vida</span><span class="vpair__yes">Ambiente que valoriza quem sobe ao palco.</span></button>
+        <button class="vpair" data-reveal><span class="vpair__no">O melhor espaço da cidade</span><span class="vpair__yes">Estrutura que eleva o nível do evento.</span></button>
+      </div>
+      <p class="voice__close" data-words>O foco não é parecer premium. <strong>É ser.</strong></p>
+      <div class="home">
+        <figure class="home__img" data-parallax-wrap><div data-parallax="-8"><img src="assets/img/mockups/recepcao.webp" alt="Recepção do All In Hub com parede verde, balcão de mármore e o logotipo iluminado" loading="lazy"></div></figure>
+        <div class="home__copy">
+          <span class="eyebrow">Como a marca fala sobre o ambiente</span>
+          <h3 class="home__title">A casa do empresário que está em crescimento.</h3>
+          <p>Um lugar onde ele pode parar entre reuniões, trocar ideias com outros empresários, organizar a cabeça e encontrar gente com a mesma mentalidade de crescimento. Como a casa de um amigo próximo.</p>
+          <p class="home__no">Sem formalidade excessiva. Sem pressão comercial. Sem networking forçado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ECOSSISTEMA ============ -->
+    <section class="eco" id="ecossistema">
+      <div class="eco__head">
+        <span class="eyebrow">12 — Ecossistema</span>
+        <h2 class="display" data-split>O ponto de convergência do All In Group.</h2>
+        <p class="lead" data-reveal>O Hub transforma o que existe no grupo (conhecimento, estratégia, comunidade e mídia) em movimento visível. Toque em cada frente.</p>
+      </div>
+      <div class="eco__body">
+        <div class="eco__map" id="eco-map">
+          <svg class="eco__lines" viewBox="0 0 600 600" aria-hidden="true">
+            <circle cx="300" cy="300" r="210" class="eco__orbit"/>
+            <line x1="300" y1="300" x2="300" y2="90"/><line x1="300" y1="300" x2="510" y2="300"/><line x1="300" y1="300" x2="300" y2="510"/><line x1="300" y1="300" x2="90" y2="300"/>
+          </svg>
+          <div class="eco__core"><span data-logo="symbol"></span><b>Hub</b></div>
+          <button class="eco__node is-active" data-eco="0" style="--x:50%; --y:15%">Educação</button>
+          <button class="eco__node" data-eco="1" style="--x:85%; --y:50%">Consultoria</button>
+          <button class="eco__node" data-eco="2" style="--x:50%; --y:85%">Cast</button>
+          <button class="eco__node" data-eco="3" style="--x:15%; --y:50%">Club</button>
+        </div>
+        <div class="eco__panel" id="eco-panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ APLICAÇÕES ============ -->
+    <section class="apps" id="aplicacoes">
+      <div class="apps__head">
+        <span class="eyebrow">13 — Desdobramentos</span>
+        <h2 class="display" data-split>A marca em todos os pontos de contato.</h2>
+        <p class="lead" data-reveal>Quatro frentes, um mesmo sistema visual. Em cada uma, uma peça recriada em 3D para girar e tocar.</p>
+        <nav class="apps__nav" aria-label="Categorias de aplicação">
+          <a href="#ap-arquitetura"><b>13.1</b> Arquitetura</a>
+          <a href="#ap-evento"><b>13.2</b> Experiência do evento</a>
+          <a href="#ap-digital"><b>13.3</b> Digital</a>
+          <a href="#ap-comunicacao"><b>13.4</b> Comunicação</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="appcat" id="ap-arquitetura">
+      <header class="appcat__head">
+        <span class="appcat__n">13.1</span>
+        <h2 class="appcat__title">Arquitetura</h2>
+        <p class="appcat__desc">Prioridade máxima: o prédio é símbolo de chegada. Fachada iluminada, recepção em verde e mármore, sinalização com o grid e a seta da construção.</p>
+      </header>
+      <div class="appcat__body">
+        <div class="appcat__stage">
+          <canvas data-stage="fachada,placa"></canvas>
+          <span class="appcat__badge">3D</span>
+          <div class="appcat__objs"><button class="aobj is-active" data-obj="0" aria-pressed="true">Fachada</button><button class="aobj" data-obj="1" aria-pressed="false">Sinalização</button></div>
+          <p class="appcat__tip">Arraste para girar</p>
+        </div>
+        <div class="appcat__photos">
+          <figure class="aphoto aphoto--lead" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/fachada.webp" alt="Fachada do All In Hub à noite com o símbolo verde iluminado" loading="lazy"></div><figcaption><b>Fachada</b>Letreiro iluminado</figcaption></figure>
+          <figure class="aphoto" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/recepcao.webp" alt="Recepção com parede verde e logotipo iluminado" loading="lazy"></div><figcaption><b>Recepção</b>Verde e mármore</figcaption></figure>
+          <figure class="aphoto" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/placa.webp" alt="Placa de sinalização Auditório 01 com seta e grid" loading="lazy"></div><figcaption><b>Sinalização</b>Wayfinding interno</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="appcat" id="ap-evento">
+      <header class="appcat__head">
+        <span class="appcat__n">13.2</span>
+        <h2 class="appcat__title">Experiência do evento</h2>
+        <p class="appcat__desc">Telão de abertura, backdrop, pulseiras por credencial e até a mesa de pôquer: tudo fala a mesma língua e eleva o nível do evento.</p>
+      </header>
+      <div class="appcat__body">
+        <div class="appcat__stage">
+          <canvas data-stage="pulseira,mesa,backdrop"></canvas>
+          <span class="appcat__badge">3D</span>
+          <div class="appcat__objs"><button class="aobj is-active" data-obj="0" aria-pressed="true">Pulseiras</button><button class="aobj" data-obj="1" aria-pressed="false">Mesa de pôquer</button><button class="aobj" data-obj="2" aria-pressed="false">Backdrop</button></div>
+          <p class="appcat__tip">Arraste para girar</p>
+        </div>
+        <div class="appcat__photos appcat__photos--grid">
+          <figure class="aphoto aphoto--lead" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/telao.webp" alt="Auditório com telão de LED exibindo o logotipo All In Hub" loading="lazy"></div><figcaption><b>Telão de LED</b>Abertura</figcaption></figure>
+          <figure class="aphoto" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/backdrop.webp" alt="Backdrop verde com logotipo e os três pilares" loading="lazy"></div><figcaption><b>Backdrop</b>Os três pilares</figcaption></figure>
+          <figure class="aphoto" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/pulseiras.webp" alt="Pulseiras Palestrante, Acesso VIP, Visitante e Staff" loading="lazy"></div><figcaption><b>Pulseiras</b>Credenciais</figcaption></figure>
+          <figure class="aphoto" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/mesa-01.webp" alt="Mesa de pôquer preta com monograma desenhado pela trama verde" loading="lazy"></div><figcaption><b>Mesa de pôquer</b>Verde evidente</figcaption></figure>
+          <figure class="aphoto" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/mesa-04.webp" alt="Mesa de pôquer com monograma em verde degradê" loading="lazy"></div><figcaption><b>Mesa de pôquer</b>Verde em degradê</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="appcat" id="ap-digital">
+      <header class="appcat__head">
+        <span class="appcat__n">13.3</span>
+        <h2 class="appcat__title">Digital</h2>
+        <p class="appcat__desc">Perfil, ícone de app e apresentações: o símbolo funciona sozinho em espaços pequenos e as frases-pôster ganham a tela.</p>
+      </header>
+      <div class="appcat__body">
+        <div class="appcat__stage">
+          <canvas data-stage="phone"></canvas>
+          <span class="appcat__badge">3D</span>
+          <p class="appcat__tip">Arraste para girar · toque para acender a tela</p>
+        </div>
+        <div class="appcat__photos">
+          <figure class="aphoto aphoto--lead" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/redes.webp" alt="Perfil allin.hub no Instagram e ícone do app no celular" loading="lazy"></div><figcaption><b>Instagram e app</b>@allin.hub</figcaption></figure>
+          <figure class="aphoto aphoto--lead" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/notebook.webp" alt="Notebook com tela verde: Se não entrega uma experiência fora da curva não combina com o Hub" loading="lazy"></div><figcaption><b>Apresentações</b>Frases-pôster</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="appcat" id="ap-comunicacao">
+      <header class="appcat__head">
+        <span class="appcat__n">13.4</span>
+        <h2 class="appcat__title">Comunicação</h2>
+        <p class="appcat__desc">Outdoor, totens de LED e motion: a frase cultural na rua, o símbolo construído de luz na entrada do evento.</p>
+      </header>
+      <div class="appcat__body">
+        <div class="appcat__stage">
+          <canvas data-stage="totem"></canvas>
+          <span class="appcat__badge">3D</span>
+          <p class="appcat__tip">Arraste para girar · o totem roda o motion da marca</p>
+        </div>
+        <div class="appcat__photos appcat__photos--totem">
+          <figure class="aphoto aphoto--lead" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/outdoor.webp" alt="Outdoor: O cliente apresenta. O Hub resolve." loading="lazy"></div><figcaption><b>Outdoor</b>O Hub resolve</figcaption></figure>
+          <figure class="aphoto aphoto--tall" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/story-trincheira.webp" alt="Quadro do motion do totem: empresários ajudando uns aos outros a subir" loading="lazy"></div><figcaption><b>Totem</b>Juntos</figcaption></figure>
+          <figure class="aphoto aphoto--tall" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/story-palco.webp" alt="Quadro do motion do totem: palestrante no palco diante da plateia" loading="lazy"></div><figcaption><b>Totem</b>O palco</figcaption></figure>
+          <figure class="aphoto aphoto--tall" data-lightbox tabindex="0"><div class="aphoto__img" data-parallax="-5"><img src="assets/img/mockups/totem-fim.webp" alt="Encerramento do totem com o logotipo vertical sobre faixas verdes" loading="lazy"></div><figcaption><b>Totem</b>Encerramento</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SÍNTESE: o prédio se ergue ============ -->
+    <section class="synth" id="sintese">
+      <div class="synth__pin">
+        <span class="eyebrow">14 — Síntese</span>
+        <div class="synth__tower" id="synth-tower">
+          <div class="floor"><span>Empresários chegam com ideias.</span></div>
+          <div class="floor"><span>Encontram estrutura.</span></div>
+          <div class="floor"><span>Potencializam negócios.</span></div>
+          <div class="floor"><span>Ganham escala.</span></div>
+          <div class="floor floor--roof"><span data-logo="symbol"></span></div>
+        </div>
+        <p class="synth__end" id="synth-end">Tudo dentro de uma mesma casa.</p>
+      </div>
+    </section>
+
+    <!-- ============ BRITTO* GROUP ============ -->
+    <section class="britto" id="britto">
+      <div class="britto__inner">
+        <span class="eyebrow">Projeto desenvolvido por</span>
+        <h2 class="britto__name" data-split>BRITTO<i>*</i> GROUP</h2>
+        <ul class="britto__tags"><li>Identidade visual</li><li>Brandbook</li><li>Apresentação interativa</li></ul>
+      </div>
+      <footer class="foot">
+        <span data-logo="horizontal-dark" class="foot__logo"></span>
+        <span>© 2026 BRITTO* GROUP · All In Hub — Plataforma de Alta Performance Empresarial</span>
+        <a href="#hero">Voltar ao topo ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" aria-label="Fechar">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" aria-label="Anterior">‹</button>
+    <img alt="">
+    <button class="lightbox__nav lightbox__nav--next" aria-label="Próxima">›</button>
+    <p class="lightbox__cap"></p>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../assets/vendor/gsap.min.js"></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="../assets/vendor/lenis.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
