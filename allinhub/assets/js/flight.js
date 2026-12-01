@@ -97,9 +97,10 @@ async function buildGlobe() {
 // ---------------- a fachada à noite ----------------
 function buildSite() {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#06090b');
-  scene.fog = new THREE.FogExp2('#06090b', .018);
-  scene.add(new THREE.HemisphereLight('#2a3b52', '#0b0a08', .35));
+  scene.background = new THREE.Color('#0b1219');
+  scene.fog = new THREE.FogExp2('#0b1219', .014);
+  scene.add(new THREE.HemisphereLight('#4a6382', '#14110d', .75));
+  const moon = new THREE.DirectionalLight('#9fb4d6', .55); moon.position.set(-20, 30, 25); scene.add(moon);
   // piso em paver
   const paver = canvasTex(1024, 1024, (x, w, h) => {
     x.fillStyle = '#4a4036'; x.fillRect(0, 0, w, h);
@@ -156,24 +157,24 @@ function buildSite() {
     const svg = logo('horizontal-dark'), [, , vw, vh] = svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
     const img = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', `<svg width="${2400}" height="${Math.round(2400 * vh / vw)}" `)));
     word.material.map = canvasTex(1400, 784, (x, w, h) => { const sx = img.width * .494; x.drawImage(img, sx, 0, img.width - sx, img.height, 0, 0, w, h); });
-    word.material.color.setScalar(1.25); word.material.needsUpdate = true;
+    word.material.color.setScalar(1.0); word.material.needsUpdate = true;
   })();
   const glow = new THREE.PointLight('#67c465', 22, 9, 1.8); glow.position.set(0, 1, 2.2); sign.add(glow);
   const signCenter = new THREE.Vector3(sign.position.x + (symW + 3.65) / 2, sign.position.y + symH * .5, sign.position.z);
 
   const camera = new THREE.PerspectiveCamera(38, 1, .05, 300);
   // trajeto do drone: alto no céu → descendo de frente para o prédio → encostando na placa
-  const path = new THREE.CatmullRomCurve3([new THREE.Vector3(6, 46, 30), new THREE.Vector3(5, 20, 34), new THREE.Vector3(3, 9, 24), new THREE.Vector3(1.4, 7, 13), signCenter.clone().add(new THREE.Vector3(0, .1, 5.2))]);
+  const path = new THREE.CatmullRomCurve3([new THREE.Vector3(6, 46, 30), new THREE.Vector3(5, 20, 34), new THREE.Vector3(3, 9, 24), new THREE.Vector3(1.4, 7, 13), signCenter.clone().add(new THREE.Vector3(0, .1, 6.6))]);
   const look = new THREE.CatmullRomCurve3([new THREE.Vector3(2, 0, -4), new THREE.Vector3(2, 3, -2), new THREE.Vector3(1.6, 5.4, 0), signCenter.clone(), signCenter.clone()]);
   return {
     scene, camera, signCenter,
     update(t, now, narrow) {
       const k = ease(seg(t, T.site, T.end));
       const p = path.getPoint(k), l = look.getPoint(Math.min(1, k * 1.05));
-      if (narrow) p.z += (1 - k) * 8 + 2.2 * k;
+      if (narrow) { p.z += (1 - k) * 8 + 9 * k; p.x += (l.x - p.x) * k; }
       camera.position.copy(p); camera.lookAt(l);
       camera.rotation.z += Math.sin(now * .0011) * .004 * (1 - k); // leve balanço do drone
-      neon.emissiveIntensity = 1.8 + Math.sin(now * .004) * .1 + .6 * seg(t, T.end - 1, T.end);
+      neon.emissiveIntensity = 1.6 + Math.sin(now * .004) * .1;
     },
   };
 }
@@ -205,7 +206,7 @@ export async function initFlight(canvas) {
     const v = onGlobe ? globe : site;
     v.update(state.t, now, narrow);
     pass.scene = v.scene; pass.camera = v.camera;
-    bloom.strength = onGlobe ? .75 : .55; bloom.threshold = onGlobe ? .55 : .82;
+    bloom.strength = onGlobe ? .75 : .5; bloom.threshold = onGlobe ? .55 : .86;
     composer.render();
   })(0);
   return { state, setRunning(v) { running = v; } };
