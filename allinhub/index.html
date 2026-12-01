@@ -245,14 +245,26 @@
 
     <!-- ============ O VERDE: o Norte ============ -->
     <section class="verde" id="verde">
-      <div class="verde__hero">
-        <figure class="verde__map" data-parallax-wrap><img src="assets/img/mockups/story-norte.webp" alt="Mapa do Brasil com a Região Norte iluminada em verde" loading="lazy"></figure>
-        <div class="verde__copy">
-          <span class="eyebrow">08 — O verde All In</span>
-          <h2 class="display" data-split>O Norte como nova força empresarial.</h2>
-          <p class="lead" data-reveal>Durante décadas, empresários precisavam sair da região para acessar conhecimento, estrutura e eventos de alto nível. O All In Hub muda esse cenário.</p>
-          <p class="verde__big" data-words>O crescimento empresarial <strong>agora acontece aqui.</strong></p>
-          <p data-reveal>Não é um verde ambientalista ou decorativo. É o verde da expansão empresarial e da transformação econômica: orgulho regional, força empresarial, crescimento possível.</p>
+      <div class="verde__story" id="verde-story">
+        <div class="verde__pin">
+          <div class="verde__mapbox">
+            <canvas class="verde__map" id="north-map" aria-label="Mapa do Brasil em pontos: as rotas saem do Norte, a Região Norte acende e as rotas passam a convergir para Manaus" role="img"></canvas>
+            <ul class="verde__legend">
+              <li class="lg-out">Antes: as rotas saíam do Norte</li>
+              <li class="lg-norte">Região Norte</li>
+              <li class="lg-in">Agora: tudo converge para Manaus</li>
+            </ul>
+          </div>
+          <div class="verde__copy">
+            <span class="eyebrow">08 — O verde All In</span>
+            <h2 class="display">O Norte como nova força empresarial.</h2>
+            <ol class="verde__steps" id="verde-steps">
+              <li class="is-active"><span class="verde__k">Antes</span><p>Durante décadas, empresários precisavam sair da região para acessar conhecimento, estrutura e eventos de alto nível.</p></li>
+              <li><span class="verde__k">A virada</span><p>O All In Hub muda esse cenário. O Norte acende como nova geração empresarial: negócios que nascem e crescem aqui.</p></li>
+              <li><span class="verde__k">Agora</span><p class="verde__big">O crescimento empresarial <strong>agora acontece aqui.</strong></p><p class="verde__note">Não é um verde ambientalista ou decorativo. É o verde da expansão empresarial: orgulho regional, força empresarial, crescimento possível.</p></li>
+            </ol>
+            <div class="verde__ticks" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
         </div>
       </div>
 

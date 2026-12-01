@@ -2,6 +2,7 @@ import { mountBrand, logo } from './brand.js';
 import { SYMBOL, PARTS } from './brand-paths.js';
 import { initFlight, T as FT } from './flight.js';
 import { initPattern } from './pattern.js';
+import { initNorthMap } from './northmap.js';
 
 const { gsap, ScrollTrigger, Lenis } = window;
 gsap.registerPlugin(ScrollTrigger);
@@ -290,6 +291,16 @@ $$('[data-parallax]').forEach((el) => {
   $$('[data-v]').forEach((b) => b.addEventListener('click', () => { v = b.dataset.v; $$('[data-v]').forEach((x) => x.classList.toggle('is-active', x === b)); render(); }));
   $$('[data-bg]').forEach((b) => b.addEventListener('click', () => { bg = b.dataset.bg; $$('[data-bg]').forEach((x) => x.classList.toggle('is-active', x === b)); render(); }));
   render();
+})();
+
+/* ---------------- o verde: o mapa do Norte conduzido pela rolagem ---------------- */
+(() => {
+  const map = initNorthMap($('#north-map')), steps = $$('#verde-steps li'), ticks = $$('.verde__ticks span');
+  ScrollTrigger.create({ trigger: '#verde-story', start: 'top top', end: 'bottom bottom', onUpdate: (st) => {
+    const p = st.progress; map.setProgress(p);
+    const i = p < .34 ? 0 : p < .64 ? 1 : 2;
+    steps.forEach((s, k) => s.classList.toggle('is-active', k === i)); ticks.forEach((t, k) => t.classList.toggle('is-on', k <= i));
+  } });
 })();
 
 /* ---------------- cores ---------------- */
