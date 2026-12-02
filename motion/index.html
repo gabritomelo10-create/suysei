@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../">
+  <title>Suysei — Motion da Marca</title>
+  <link rel="icon" href="assets/img/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Kalnia:wght@300;400;600;700&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="motion/motion.css">
+</head>
+<body>
+  <div class="viewport">
+    <div class="stage" id="stage">
+
+      <!-- 1. cometa -->
+      <section class="sc sc--comet" id="s-comet">
+        <canvas class="fx" id="comet-cv" width="1920" height="1080"></canvas>
+        <div class="comet__txt">
+          <p class="kj" id="comet-kj">彗星</p>
+          <p class="cap" id="comet-cap">Suysei significa <b>cometa</b></p>
+        </div>
+      </section>
+
+      <!-- 2. manifesto -->
+      <section class="sc sc--mani" id="s-mani">
+        <p class="kicker">宣言 · Manifesto</p>
+        <h2 class="big" id="mani-h">Há histórias que parecem ter sido escritas muito antes de acontecerem.</h2>
+      </section>
+
+      <!-- 3. a origem -->
+      <section class="sc sc--origin" id="s-origin">
+        <figure class="origin__photo" id="origin-photo"><img src="assets/img/story/tetsuo-bw.webp" alt=""></figure>
+        <div class="origin__copy">
+          <p class="year" id="origin-year">1974</p>
+          <p class="kicker" id="origin-k">São Paulo · Uma feira</p>
+          <p class="mid" id="origin-1">Duas mãos que cozinhavam em casa.</p>
+          <p class="mid mid--red" id="origin-2">Prato a prato, um hábito familiar virou destino.</p>
+        </div>
+      </section>
+
+      <!-- 4. a travessia -->
+      <section class="sc sc--map" id="s-map">
+        <div class="map" id="map"></div>
+        <div class="map__copy">
+          <p class="kicker" id="map-k">A travessia</p>
+          <h2 class="mid" id="map-h">Sem mapa pronto.<br><em>Com a certeza de que valia a pena percorrer a distância.</em></h2>
+        </div>
+      </section>
+
+      <!-- 5. a lenda da carpa -->
+      <section class="sc sc--legend" id="s-legend">
+        <canvas class="fx" id="fall-cv" width="1920" height="1080"></canvas>
+        <div class="legend__koi" id="legend-koi"></div>
+        <div class="legend__copy">
+          <p class="kicker" id="legend-k">A lenda da carpa</p>
+          <h2 class="big big--l" id="legend-1">Só as mais destemidas nadam contra a correnteza.</h2>
+          <h2 class="big big--l big--red" id="legend-2">Cada salto vence a força da água.</h2>
+        </div>
+      </section>
+
+      <!-- 6. o símbolo -->
+      <section class="sc sc--symbol" id="s-symbol">
+        <p class="kicker kicker--c" id="sym-k">No alto, a carpa vira símbolo</p>
+        <div class="lockup" id="lockup">
+          <canvas class="lockup__koi" id="sym-koi"></canvas>
+          <div class="lockup__word" id="sym-word"></div>
+          <div class="lockup__kanji" id="sym-kanji"></div>
+          <div class="lockup__casa" id="sym-casa"></div>
+        </div>
+        <div class="sym__notes">
+          <p id="sym-n1"><b>A carpa que sobe</b>a força que conquista</p>
+          <p id="sym-n2"><b>A carpa que desce</b>a gratidão às raízes</p>
+        </div>
+      </section>
+
+      <!-- 7. cores -->
+      <section class="sc sc--colors" id="s-colors">
+        <div class="sw" style="--c:#bc1621;--t:#fff"><span>01</span><h3>Vermelho Suysei</h3><p>#BC1621</p><small>O calor e a força do cometa.</small></div>
+        <div class="sw" style="--c:#0d0d0d;--t:#fff"><span>02</span><h3>Preto Nanquim</h3><p>#0D0D0D</p><small>O céu escuro que o cometa atravessa.</small></div>
+        <div class="sw" style="--c:#e9e9e9;--t:#0d0d0d"><span>03</span><h3>Off-white</h3><p>#E9E9E9</p><small>O papel, o vazio e o respiro.</small></div>
+        <div class="sw" style="--c:#c9a45c;--t:#0d0d0d"><span>04</span><h3>Dourado</h3><p>#C9A45C</p><small>A prosperidade de quem vence a correnteza.</small></div>
+        <p class="colors__title" id="colors-t">Quatro cores.<br>Nenhuma aproximação.</p>
+      </section>
+
+      <!-- 8. tipografia -->
+      <section class="sc sc--type" id="s-type">
+        <p class="kicker" id="type-k">Tipografia</p>
+        <div class="type__pair">
+          <div class="tf" id="tf-1"><b class="tf__aa tf__aa--kalnia">Aa</b><h3>Kalnia</h3><p>Títulos · a voz da tradição</p></div>
+          <div class="tf" id="tf-2"><b class="tf__aa tf__aa--barlow">Aa</b><h3>Barlow</h3><p>Textos · clareza e precisão</p></div>
+        </div>
+        <p class="type__line" id="type-line">A força que cruza o universo</p>
+      </section>
+
+      <!-- 9. pattern -->
+      <section class="sc sc--pattern" id="s-pattern">
+        <div class="pat" id="pat"></div>
+        <div class="seal" id="seal">
+          <canvas class="seal__koi" id="seal-koi"></canvas>
+          <div class="seal__word" id="seal-word"></div>
+        </div>
+        <p class="kicker kicker--c pat__k" id="pat-k">Pattern · a correnteza</p>
+      </section>
+
+      <!-- 10. aplicações -->
+      <section class="sc sc--apps" id="s-apps">
+        <div class="apps__reel" id="apps-reel"></div>
+        <div class="apps__hud">
+          <p class="kicker" id="apps-k">A marca no dia a dia</p>
+          <p class="apps__label" id="apps-label"></p>
+          <p class="apps__count"><b id="apps-n">01</b> / <span id="apps-total">08</span></p>
+        </div>
+      </section>
+
+      <!-- 11. assinatura -->
+      <section class="sc sc--sign" id="s-sign">
+        <div class="lockup lockup--w" id="sign-lockup">
+          <canvas class="lockup__koi" id="sign-koi"></canvas>
+          <div class="lockup__word" id="sign-word"></div>
+          <div class="lockup__kanji" id="sign-kanji"></div>
+          <div class="lockup__casa" id="sign-casa"></div>
+        </div>
+        <p class="sign__line" id="sign-line"><span>Isso é tradição.</span> <span>Isso é Suysei.</span></p>
+      </section>
+
+      <!-- 12. créditos -->
+      <section class="sc sc--credit" id="s-credit">
+        <p class="kicker kicker--c" id="cr-k">Brand experience by</p>
+        <p class="cr__name" id="cr-name">BRITTO<i>*</i> GROUP</p>
+        <p class="cr__desc" id="cr-desc">Identidade visual · Guia de marca · Apresentação</p>
+      </section>
+
+      <div class="grain" id="grain" aria-hidden="true"></div>
+      <div class="bars" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="ctrl" id="ctrl">
+    <button id="play" aria-label="Reproduzir">▶</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Posição">
+    <span id="time">0:00</span>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script type="module" src="motion/motion.js"></script>
+</body>
+</html>
